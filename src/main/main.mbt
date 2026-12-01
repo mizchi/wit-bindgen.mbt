@@ -73,7 +73,7 @@ fn main {
   }
   let input : @resolve.ResolveInput = @json.from_json(json) catch {
     e => {
-      println("Error decoding ResolveInput: " + e.to_string())
+      println("Error decoding ResolveInput: " + (e : Error).to_string())
       abort("exit")
     }
   }
@@ -165,7 +165,7 @@ fn write_file(path : String, content : String) -> Unit {
   }
   @fs.write_string_to_file(path, content) catch {
     e => {
-      println("Error writing file: " + path + " - " + e.to_string())
+      println("Error writing file: " + path + " - " + (e : Error).to_string())
       abort("exit")
     }
   }

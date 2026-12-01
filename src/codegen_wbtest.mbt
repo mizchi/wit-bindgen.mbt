@@ -38,17 +38,21 @@ test "generator_opts_default" {
 ///|
 /// Test WkgDependency type
 test "wkg_dependency" {
-  let dep : WkgDependency = { ns: "wasi", name: "http", version: Some("0.2.0") }
+  let dep : WkgDependency = {
+    ns: "wasi",
+    name: "http",
+    version: Some("0.2.0"),
+  }
   inspect(dep.ns, content="wasi")
   inspect(dep.name, content="http")
-  inspect(dep.version, content="Some(\"0.2.0\")")
+  assert_eq(dep.version, Some("0.2.0"))
 }
 
 ///|
 /// Test detect_dependencies with external imports
 test "detect_dependencies" {
   // Create a resolve with two packages
-  let iref : @resolve.InterfaceRef = { id: 0 }
+  let iref : @resolve.InterfaceRef = { id: 0, }
   let world : @resolve.World = {
     name: "my-world",
     imports: { "http": @resolve.WorldItem::Interface(iref) },
@@ -93,14 +97,14 @@ test "detect_dependencies" {
   inspect(deps.length(), content="1")
   inspect(deps[0].ns, content="wasi")
   inspect(deps[0].name, content="http")
-  inspect(deps[0].version, content="Some(\"0.2.0\")")
+  assert_eq(deps[0].version, Some("0.2.0"))
 }
 
 ///|
 /// Test detect_dependencies with no external imports
 test "detect_dependencies_no_external" {
   // Create a resolve with single package (no external deps)
-  let iref : @resolve.InterfaceRef = { id: 0 }
+  let iref : @resolve.InterfaceRef = { id: 0, }
   let world : @resolve.World = {
     name: "my-world",
     imports: { "types": @resolve.WorldItem::Interface(iref) },
@@ -113,7 +117,11 @@ test "detect_dependencies_no_external" {
     types: {},
     pkg: Some(0), // same package
   }
-  let pkg_name : @resolve.PackageName = { ns: "my", name: "app", version: None }
+  let pkg_name : @resolve.PackageName = {
+    ns: "my",
+    name: "app",
+    version: None,
+  }
   let pkg : @resolve.Package = {
     name: pkg_name,
     interfaces: { "types": 0 },

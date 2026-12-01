@@ -1,0 +1,5 @@
+import {
+  "mizchi/wit.mbt/src/resolve",
+  "moonbitlang/core/json",
+  "moonbitlang/x/fs",
+}
