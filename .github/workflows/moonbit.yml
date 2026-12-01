@@ -1,0 +1,29 @@
+name: MoonBit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - name: Build and test the native library
+        run: |
+          moon build --target native --release
+          moon test --target native
+      - name: Build Wasm component examples
+        run: |
+          while IFS= read -r manifest; do
+            moon -C "${manifest%/moon.mod}" build --target wasm --release
+          done < <(git ls-files 'examples/*/moon.mod')
+          moon -C examples/calc-impl test --target wasm

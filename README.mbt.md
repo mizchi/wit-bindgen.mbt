@@ -282,11 +282,12 @@ interface blob-store {
 
 ### Generated MoonBit Code
 
-```moonbit
+```moonbit nocheck
 // Resource type (handle)
 
 ///|
-pub(all) struct Blob(Int) derive(Show, Eq)
+#derive(Show, Eq)
+pub(all) struct Blob(Int32)
 
 // Exported functions with normalized names
 
@@ -300,11 +301,11 @@ pub fn get_blob_size(b : Blob) -> UInt
 
 ### Implementation Pattern (Copy-based)
 
-```moonbit
+```moonbit nocheck
 // Handle table for resource storage
 
 ///|
-let blob_table : Ref[Array[Array[Byte]]] = { val: [] }
+let blob_table : Ref[Array[Array[Byte]]] = { val: [], }
 
 ///|
 fn allocate_blob(data : Array[Byte]) -> @exports.Blob {

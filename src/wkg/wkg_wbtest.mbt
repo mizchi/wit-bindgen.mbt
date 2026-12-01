@@ -2,14 +2,10 @@
 /// Test PackageRef parsing
 test "package_ref_parse" {
   let pkg = PackageRef::parse("wasi:http@0.2.0")
-  inspect(
-    pkg,
-    content="Some({ns: \"wasi\", name: \"http\", version: Some(\"0.2.0\")})",
-  )
+  inspect(pkg.map(pkg => pkg.to_string()), content="Some(wasi:http@0.2.0)")
   let pkg2 = PackageRef::parse("wasi:cli")
-  inspect(pkg2, content="Some({ns: \"wasi\", name: \"cli\", version: None})")
-  let pkg3 = PackageRef::parse("invalid")
-  inspect(pkg3, content="None")
+  inspect(pkg2.map(pkg => pkg.to_string()), content="Some(wasi:cli)")
+  assert_true(PackageRef::parse("invalid") is None)
 }
 
 ///|

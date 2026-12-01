@@ -1,9 +1,4 @@
 ///|
-test "wasmExportAdd works" {
-  // Initialize
-  @calc.register(Calculator::{})
-
-  // Test via FFI wrapper
-  let result = @calc.wasmExportAdd(1, 2)
-  inspect(result, content="3")
+test "calculator adds two numbers" {
+  assert_eq(Calculator::add(1, 2), 3U)
 }

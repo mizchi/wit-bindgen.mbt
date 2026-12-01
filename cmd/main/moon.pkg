@@ -1,0 +1,7 @@
+import {
+  "mizchi/wit.mbt" @lib,
+}
+
+options(
+  "is-main": true,
+)
